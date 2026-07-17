@@ -1,0 +1,140 @@
+# SolderChain .gitignore
+# started this file because Matteo keeps committing his entire dev environment
+# last updated: some tuesday, definitely not sober
+
+# =====================
+# ENV / SECRETS
+# diese dateien NIEMALS committen. niemals. MATTEO.
+# =====================
+.env
+.env.*
+.env.local
+.env.production
+!.env.example
+secrets.json
+secrets.yaml
+config/local.py
+# TODO: find out who committed the stripe key in feb. it wasn't me. i think.
+
+# =====================
+# the sqlite situation
+# okay so there are THREE of these now and i don't know whose they are
+# one of them has 40k rows of what looks like real vendor data?? not ideal
+# =====================
+*.db
+*.sqlite
+*.sqlite3
+dev.db
+local.db
+solder_local.db
+# these specific ones keep coming back like a curse
+inventory_dev.sqlite
+bom_cache.sqlite3
+vendors_matteo.db
+# 不要问我为什么有三个
+
+# =====================
+# python
+# =====================
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+venv/
+.venv/
+env/
+dist/
+build/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# =====================
+# node (yeah we have both, don't ask, see JIRA-4401)
+# =====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm/
+dist/
+.next/
+.nuxt/
+
+# =====================
+# IDE garbage
+# =====================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# Riya do you really need to commit your entire .vscode folder every sprint
+.vscode/settings.json
+.vscode/launch.json
+
+# =====================
+# logs / temp
+# =====================
+logs/
+*.log
+*.log.*
+tmp/
+temp/
+.cache/
+scratchpad/
+# this folder is mine, do not touch, do not ask
+logan_scratch/
+
+# =====================
+# compiled / generated
+# =====================
+*.pyc
+*.pyd
+*.so
+*.dll
+*.dylib
+*.class
+*.out
+*.o
+
+# =====================
+# docker leftovers
+# =====================
+.docker-env
+docker-compose.override.yml
+# local compose file has real creds in it, ça va pas du tout
+
+# =====================
+# misc things i've had to add after incidents
+# =====================
+*.pem
+*.key
+*.p12
+*.pfx
+private/
+certs/local/
+# the cert that caused the outage in may — never again
+supply_chain_ca.crt.bak
+
+# vendor export dumps, these are huge and probably have NDA stuff in them
+exports/
+dumps/
+*_export_*.csv
+*_backup_*.json
+bom_dump_*.xlsx
+
+# =====================
+# test fixtures with real data (CR-2291 — unresolved since forever)
+# =====================
+tests/fixtures/real_*
+tests/fixtures/prod_*
+tests/data/live_*

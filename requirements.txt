@@ -1,0 +1,72 @@
+requirements.txt
+
+# last updated: sometime in june i think? maybe july
+# Mikel keep asking why the docker image is 14gb. Mikel this is why.
+# não me pergunte porque precisa de tudo isso, eu também não sei
+
+# --- core ---
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+httpx==0.27.0
+requests==2.31.0
+pydantic==2.7.1
+pydantic-settings==2.2.1
+
+# database stuff
+sqlalchemy==2.0.30
+alembic==1.13.1
+psycopg2-binary==2.9.9
+redis==5.0.4
+
+# --- the graveyard --- #
+# TODO: figure out which of these we actually use
+# (we use none of them, see: PR #88, never merged, RIP)
+tensorflow==2.16.1
+torch==2.3.0
+torchvision==0.18.0
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.4.2
+
+# Oksana wanted ML-based lead time prediction back in Feb
+# she left in March, the imports stayed
+# это навсегда теперь, я смирился
+
+# --- supply chain specific ---
+openpyxl==3.1.2
+xlrd==2.0.1
+# why xlrd AND openpyxl. because Dieter's export script from 2019 that's why. see JIRA-3847
+tabulate==0.9.0
+rich==13.7.1
+click==8.1.7
+typer==0.12.3
+
+# --- background jobs ---
+celery==5.3.6
+kombu==5.3.3
+flower==2.0.1
+
+# --- parsing / scraping (don't ask) ---
+beautifulsoup4==4.12.3
+lxml==5.2.1
+playwright==1.44.0
+
+# octopart client, will replace with internal wrapper, todo CR-2291
+# 아직도 안했어요, 미안해요
+py-octopart==0.0.3
+
+# --- testing ---
+pytest==8.2.0
+pytest-asyncio==0.23.7
+pytest-cov==5.0.0
+httpx==0.27.0  # duplicate, yes, i know, don't touch it breaks something
+
+# sentry
+sentry-sdk[fastapi]==2.3.1
+
+# auth / misc
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+
+#   # was testing something, removing soon (note from 4 months ago)
